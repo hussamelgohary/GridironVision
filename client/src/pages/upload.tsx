@@ -37,23 +37,36 @@ export default function Upload() {
 
   const uploadMutation = useMutation({
     mutationFn: async (file: File) => {
-      const response = await apiRequest("POST", "/api/matches/upload", {
-        title: matchDetails.title || `Match ${new Date().toLocaleDateString()}`,
-        homeTeam: matchDetails.homeTeam || "Home Team",
-        awayTeam: matchDetails.awayTeam || "Away Team",
-        format: matchDetails.format,
-        date: matchDetails.date,
-        fileName: file.name,
-        fileSize: file.size,
+      // send as multipart/form-data so server can keep the actual video file
+      const fd = new FormData();
+      fd.append("file", file, file.name);
+      fd.append("title", matchDetails.title || `Match ${new Date().toLocaleDateString()}`);
+      fd.append("homeTeam", matchDetails.homeTeam || "Home Team");
+      fd.append("awayTeam", matchDetails.awayTeam || "Away Team");
+      fd.append("format", matchDetails.format);
+      fd.append("date", matchDetails.date);
+
+      const res = await fetch("/api/matches/upload", {
+        method: "POST",
+        body: fd,
+        credentials: "include",
       });
 
-      return response.json();
+      if (!res.ok) {
+        const text = await res.text();
+        throw new Error(`${res.status}: ${text}`);
+      }
+
+      return await res.json();
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/matches"] });
+      const isSim = data?.analysisSource === "simulated";
       toast({
         title: "Upload successful!",
-        description: "Your match is now being analyzed. This may take a few minutes.",
+        description: isSim
+          ? "Analysis will run in simulated mode — results are not from a real ML pipeline."
+          : "Your match is now being analyzed. This may take a few minutes.",
       });
       navigate(`/matches/${data.id}`);
     },

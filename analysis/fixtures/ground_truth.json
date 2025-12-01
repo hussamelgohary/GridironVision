@@ -1,0 +1,8 @@
+{
+  "matchId": "fixture-match-1",
+  "events": [
+    { "id": "gt-1", "type": "goal", "timestamp": 60, "team": "home" },
+    { "id": "gt-2", "type": "shot", "timestamp": 120, "team": "away" },
+    { "id": "gt-3", "type": "pass", "timestamp": 180, "team": "home" }
+  ]
+}

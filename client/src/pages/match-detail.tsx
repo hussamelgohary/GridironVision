@@ -138,11 +138,18 @@ export default function MatchDetail() {
                 {Math.floor(match.duration / 60)} minutes
               </span>
             )}
-            <Badge
-              variant={match.status === "analyzed" ? "default" : "secondary"}
-            >
-              {match.status}
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge
+                variant={match.status === "analyzed" ? "default" : "secondary"}
+              >
+                {match.status}
+              </Badge>
+              {match.analysisSource && (
+                <Badge variant="outline" className="capitalize">
+                  {match.analysisSource === "simulated" ? "Simulated analysis" : match.analysisSource}
+                </Badge>
+              )}
+            </div>
           </div>
         </div>
       </div>

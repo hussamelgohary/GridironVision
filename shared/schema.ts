@@ -35,6 +35,7 @@ export const matchSchema = z.object({
   thumbnailUrl: z.string().optional(),
   status: z.enum(matchStatusEnum).default("pending"),
   analysisProgress: z.number().default(0),
+  analysisSource: z.string().optional(),
 });
 
 export type Match = z.infer<typeof matchSchema>;

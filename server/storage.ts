@@ -89,6 +89,7 @@ export class MemStorage implements IStorage {
         date: "2024-11-28",
         duration: 5400,
         status: "analyzed",
+        analysisSource: "simulated",
         analysisProgress: 100,
       },
       {
@@ -101,6 +102,7 @@ export class MemStorage implements IStorage {
         date: "2024-11-25",
         duration: 5400,
         status: "analyzed",
+        analysisSource: "simulated",
         analysisProgress: 100,
       },
     ];

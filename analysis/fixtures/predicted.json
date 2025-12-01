@@ -1,0 +1,9 @@
+{
+  "matchId": "fixture-match-1",
+  "events": [
+    { "id": "p-1", "type": "goal", "timestamp": 61, "team": "home", "confidence": 0.9 },
+    { "id": "p-2", "type": "shot", "timestamp": 122, "team": "away", "confidence": 0.8 },
+    { "id": "p-3", "type": "pass", "timestamp": 260, "team": "home", "confidence": 0.6 },
+    { "id": "p-4", "type": "shot", "timestamp": 400, "team": "away", "confidence": 0.3 }
+  ]
+}
