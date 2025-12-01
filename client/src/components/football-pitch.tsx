@@ -1,8 +1,9 @@
-import { type HeatmapPoint, type MatchEvent } from "@shared/schema";
+import { type HeatmapPoint, type MatchEvent, type MatchFormat } from "@shared/schema";
 
 interface FootballPitchProps {
   width?: number;
   height?: number;
+  format?: MatchFormat;
   heatmapData?: HeatmapPoint[];
   events?: MatchEvent[];
   showGrid?: boolean;
@@ -14,6 +15,7 @@ interface FootballPitchProps {
 export function FootballPitch({
   width = 600,
   height = 400,
+  format = "11v11",
   heatmapData = [],
   events = [],
   showGrid = false,
@@ -21,7 +23,8 @@ export function FootballPitch({
   onEventClick,
   className = "",
 }: FootballPitchProps) {
-  const aspectRatio = 105 / 68;
+  // 5v5 has a wider, shorter aspect ratio compared to 11v11
+  const aspectRatio = format === "5v5" ? 80 / 52 : 105 / 68;
   const pitchWidth = 100;
   const pitchHeight = pitchWidth / aspectRatio;
   

@@ -15,9 +15,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { VideoUpload } from "@/components/video-upload";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest, queryClient } from "@/lib/queryClient";
+import { type MatchFormat } from "@shared/schema";
 
 export default function Upload() {
   const [, navigate] = useLocation();
@@ -27,6 +29,7 @@ export default function Upload() {
     title: "",
     homeTeam: "",
     awayTeam: "",
+    format: "11v11" as MatchFormat,
     date: new Date().toISOString().split("T")[0],
   });
   const [uploadedFile, setUploadedFile] = useState<File | null>(null);
@@ -38,6 +41,7 @@ export default function Upload() {
         title: matchDetails.title || `Match ${new Date().toLocaleDateString()}`,
         homeTeam: matchDetails.homeTeam || "Home Team",
         awayTeam: matchDetails.awayTeam || "Away Team",
+        format: matchDetails.format,
         date: matchDetails.date,
         fileName: file.name,
         fileSize: file.size,
@@ -179,6 +183,29 @@ export default function Upload() {
                         data-testid="input-away-team"
                       />
                     </div>
+                  </div>
+
+                  <div className="space-y-3">
+                    <Label>Match Format</Label>
+                    <RadioGroup
+                      value={matchDetails.format}
+                      onValueChange={(value) =>
+                        setMatchDetails({ ...matchDetails, format: value as MatchFormat })
+                      }
+                    >
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="11v11" id="format-11" data-testid="input-format-11v11" />
+                        <Label htmlFor="format-11" className="font-normal cursor-pointer">
+                          11v11 (Full Pitch)
+                        </Label>
+                      </div>
+                      <div className="flex items-center space-x-2">
+                        <RadioGroupItem value="5v5" id="format-5" data-testid="input-format-5v5" />
+                        <Label htmlFor="format-5" className="font-normal cursor-pointer">
+                          5v5 (Small Sided)
+                        </Label>
+                      </div>
+                    </RadioGroup>
                   </div>
 
                   <div className="space-y-2">

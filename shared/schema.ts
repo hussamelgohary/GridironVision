@@ -4,6 +4,10 @@ import { z } from "zod";
 export const matchStatusEnum = ["pending", "processing", "analyzed", "failed"] as const;
 export type MatchStatus = typeof matchStatusEnum[number];
 
+// Match format enum
+export const matchFormatEnum = ["5v5", "11v11"] as const;
+export type MatchFormat = typeof matchFormatEnum[number];
+
 // Event types enum
 export const eventTypeEnum = ["goal", "shot", "pass", "sprint", "tackle", "save", "foul", "corner", "freekick"] as const;
 export type EventType = typeof eventTypeEnum[number];
@@ -22,6 +26,7 @@ export const matchSchema = z.object({
   title: z.string(),
   homeTeam: z.string(),
   awayTeam: z.string(),
+  format: z.enum(matchFormatEnum).default("11v11"),
   homeScore: z.number().default(0),
   awayScore: z.number().default(0),
   date: z.string(),
